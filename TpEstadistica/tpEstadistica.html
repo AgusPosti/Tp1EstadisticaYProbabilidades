@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TP2 - Consulta API</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <h1>Listado de Estudiantes</h1>
+
+    <h2 id="promedioEdad"></h2>
+
+    <ul class="nav nav-tabs" id="tabsEstudiantes" role="tablist">
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active"
+            id="poblacion-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#poblacion"
+            type="button"
+            role="tab">
+            Población completa
+        </button>
+
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link"
+            id="frecuencia-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#frecuencia"
+            type="button"
+            role="tab">
+            Tablas de Frecuencia
+        </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link"
+            id="estadisticos-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#estadisticos"
+            type="button"
+            role="tab">
+            Estadísticos
+        </button>
+    </li>
+
+    </ul>
+
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Edad</th>
+            <th>Curso</th>
+            <th>Nivel</th>
+        </tr>
+        </thead>
+
+        <tbody id="cuerpoTabla">
+        </tbody>
+
+    </table>
+
+    
+
+
+
+    <script>
+        const URL = 'https://apidemo.geoeducacion.com.ar/api/testing/encuesta/1' // variable que contiene API
+
+        fetch(URL)
+            .then(function(respuesta) {
+            return respuesta.json();
+        })
+        .then(function(datos) {
+
+            var tbody = document.getElementById('cuerpoTabla');
+
+            var sumarEdades = 0;
+
+            datos.data.forEach(function(estudiante) {
+
+                var fila = document.createElement('tr');
+
+                fila.innerHTML =
+                '<td>' + estudiante.nombre + '</td>' +
+                '<td>' + estudiante.apellido + '</td>' +
+                '<td>' + estudiante.Edad + '</td>' +
+                '<td>' + estudiante.curso + '</td>' +
+                '<td>' + estudiante.nivel + '</td>';
+
+            tbody.appendChild(fila);
+
+            sumarEdades += estudiante.Edad;
+            });
+
+            var promedioEdad = sumarEdades / datos.data.length;
+
+            document.getElementById('promedioEdad').innerHTML =
+            'Promedio de edad: ' + promedioEdad.toFixed(2); // para mostrar 2 decimales despues del punto
+        })
+        .catch(function(error) {
+        console.error('Error al consultar la API:', error);
+        });
+
+    </script>
+
+</body>
+
+</html>
